@@ -45,21 +45,14 @@ jobs:
             gh pr merge --disable-auto "$PR_URL"
           fi
 
-      - name: Fetch Dependabot Metadata
-        id: metadata
-        if: steps.commits.outputs.clean == 'true'
-        uses: dependabot/fetch-metadata@v3.1.0
-        with:
-          github-token: "${{ secrets.GITHUB_TOKEN }}"
-          skip-commit-verification: true # kontrollen ovan är strängare och släpper in "Update branch"
-
       - name: Approve PR
         if: steps.commits.outputs.clean == 'true'
         run: gh pr review --approve "$PR_URL"
 
+      # Bara grupperna i dependabot.yml för minor och patch; major kommer som egna PR:er.
       - name: Enable Auto-Merge
         if: >-
           steps.commits.outputs.clean == 'true' &&
-          (steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
-          steps.metadata.outputs.update-type == 'version-update:semver-patch')
+          (contains(github.event.pull_request.head.ref, '/minor-and-patch-') ||
+          contains(github.event.pull_request.head.ref, '/security-minor-and-patch-'))
         run: gh pr merge --auto --squash --match-head-commit "$HEAD_SHA" "$PR_URL"
