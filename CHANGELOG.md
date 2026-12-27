@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/TheRuneForge/politiker-kontakt/compare/quill-v0.13.1...quill-v0.14.0) (2026-12-27)
+
+
+### Features
+
+* visa namnet Politiker Kontakt ([#244](https://github.com/TheRuneForge/politiker-kontakt/issues/244)) ([785bc85](https://github.com/TheRuneForge/politiker-kontakt/commit/785bc8569e1ddbffc9f8ff2013cf7ecf5f4dccd8))
+
 ## [0.13.1](https://github.com/TheRuneForge/quill/compare/quill-v0.13.0...quill-v0.13.1) (2026-12-24)
 
 
