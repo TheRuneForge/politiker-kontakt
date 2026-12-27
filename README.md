@@ -73,15 +73,15 @@ Skapa också en Turnstile-widget för `PUBLIC_HOST` i Cloudflares kontrollpanel 
 Och detta en gång, efter första driftsättningen. Varje kommando frågar efter värdet; hemligheterna ligger kvar vid senare driftsättningar:
 
 ```sh
-npx wrangler secret put MAIL_CRED_KEY --name quill
+npx wrangler secret put MAIL_CRED_KEY --name politiker-kontakt
 ```
 
 ```sh
-npx wrangler secret put TURNSTILE_SECRET --name quill
+npx wrangler secret put TURNSTILE_SECRET --name politiker-kontakt
 ```
 
 ```sh
-npx wrangler secret put RESEND_API_KEY --name quill
+npx wrangler secret put RESEND_API_KEY --name politiker-kontakt
 ```
 
 `MAIL_CRED_KEY` krypterar de sparade e-postinloggningarna; skapa den med `openssl rand -base64 32`, spara en kopia och byt den aldrig. `TURNSTILE_SECRET` är widgetens hemliga nyckel. För e-post sätter du antingen `RESEND_API_KEY` eller `SYSTEM_SMTP_PASSWORD`. `OAUTH_GOOGLE_CLIENT_SECRET` och `OAUTH_MICROSOFT_CLIENT_SECRET` sätts på samma sätt om du använder dem.
@@ -118,7 +118,7 @@ Cloudflare bygger och publicerar appen själv varje gång något landar på `mai
 
 **Det här gör du en gång**
 
-1. I Cloudflares kontrollpanel: Workers & Pages → Create → Import a repository. Välj din kopia av det här repot och döp Workern till `quill`. Låt rotkatalogen vara `/`.
+1. I Cloudflares kontrollpanel: Workers & Pages → Create → Import a repository. Välj din kopia av det här repot och döp Workern till `politiker-kontakt`. Låt rotkatalogen vara `/`.
 2. Under Settings → Builds skriver du in dessa två kommandon (kopiera dem exakt):
    - Build command: `npm ci --ignore-scripts --prefix app && npm test --prefix app`
    - Deploy command: `node tools/setup.mjs`

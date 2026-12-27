@@ -7,7 +7,7 @@ const wrangler = readJsonc(wranglerConfigUrl);
 const containerEntry = readFileSync(new URL("../../docker/container-entry.ts", import.meta.url), "utf8");
 
 test("production config keeps all runtime bindings", () => {
-  assert.equal(wrangler.name, "quill");
+  assert.equal(wrangler.name, "politiker-kontakt");
   assert.equal(wrangler.observability?.enabled, true);
   assert.ok(wrangler.d1_databases?.some((binding) => binding.binding === "DB"));
   assert.ok(wrangler.kv_namespaces?.some((binding) => binding.binding === "SESSIONS"));
