@@ -8,10 +8,9 @@ CREATE INDEX idx_send_log_job_recipient
   ON send_log(send_job_id, recipient_email COLLATE NOCASE, status);
 -- Avbrutna rader vars brev enligt loggen gick iväg, men vars uppdatering uteblev.
 UPDATE send_job_recipients SET status = 'ok', error = NULL
- WHERE status = 'cancelled' AND EXISTS (SELECT 1 FROM send_log l
-   WHERE l.send_job_id = send_job_recipients.send_job_id AND l.status = 'ok'
-     AND l.recipient_email = send_job_recipients.recipient_email COLLATE NOCASE);
+ WHERE status = 'cancelled' AND (send_job_id, recipient_email) IN
+   (SELECT send_job_id, recipient_email FROM send_log WHERE status = 'ok');
 UPDATE send_jobs SET sent_count = (SELECT COUNT(*) FROM send_job_recipients r
    WHERE r.send_job_id = send_jobs.id AND r.status = 'ok')
  WHERE status = 'cancelled'
-   AND EXISTS (SELECT 1 FROM send_job_recipients r WHERE r.send_job_id = send_jobs.id);
+   AND id IN (SELECT send_job_id FROM send_job_recipients);

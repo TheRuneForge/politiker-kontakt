@@ -16,7 +16,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const WORKER = "quill";
+export const WORKER = "politiker-kontakt";
 // Fixed names, the same as in wrangler.jsonc. They are conventions of this
 // app, not account-specific values: the script reuses them when they exist and
 // creates them when they do not.

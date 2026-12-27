@@ -24,7 +24,7 @@
 }
 .brand__logo {
   display: block;
-  width: 220px;
+  width: 254px;
   max-width: 42vw;
   height: auto;
 }
@@ -277,7 +277,7 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 310px;
+  width: 358px;
   max-width: 85vw;
   height: 72px;
   background: url("/brand-logo.svg") left center/contain no-repeat;
@@ -477,7 +477,7 @@
     min-width: 0;
   }
   .brand__logo {
-    width: 174px;
+    width: 201px;
     max-width: 68vw;
   }
   .page {

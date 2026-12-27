@@ -150,7 +150,7 @@ summary:focus-visible {
 
 .brand__logo {
   display: block;
-  width: 230px;
+  width: 265px;
   max-width: 100%;
   height: auto;
 }
@@ -660,7 +660,7 @@ summary:focus-visible {
 
 .site-footer__brand img {
   display: block;
-  width: 195px;
+  width: 225px;
   height: auto;
 }
 .site-footer p {
@@ -1100,7 +1100,7 @@ summary:focus-visible {
     min-height: 72px;
   }
   .brand__logo {
-    width: 188px;
+    width: 217px;
   }
   .session-button {
     display: none;
