@@ -114,6 +114,8 @@ Kör det sista kommandot igen när du vill driftsätta en nyare version. `tools/
 
 ### Cloudflare Workers Builds
 
+Hade du Workern redan under namnet `quill`: byt namn på den till `politiker-kontakt` i Cloudflares kontrollpanel **före** nästa driftsättning. Annars skapas en ny Worker utan hemligheter.
+
 Cloudflare bygger och publicerar appen själv varje gång något landar på `main`; det finns inget deploy-flöde i GitHub Actions. Du behöver inte förstå hur. Gör stegen nedan en gång, så sköts resten av sig självt.
 
 **Det här gör du en gång**
@@ -131,7 +133,7 @@ Cloudflare bygger och publicerar appen själv varje gång något landar på `mai
 
 - Inställningarna för själva Workern, till exempel databas, kö, schema, loggar, spårning och felrapporter (Observability), Preview-inställningarna och den egna domänen, står i `wrangler.jsonc` överst i repot. Varje driftsättning och varje Preview tillämpar den filen, så du klickar aldrig ihop dem i kontrollpanelen, och en kopia av repot beter sig exakt som originalet. Varje inställning i filen har en kort kommentar och en länk till Cloudflares manual. Vill du ändra något redigerar du filen och låter ändringen landa på `main`; en ändring som görs för hand i kontrollpanelen skrivs över av nästa driftsättning.
 - `package.json` och `package-lock.json` överst innehåller bara ett startsteg: på en annan gren än `main` kör Workers Builds det för att installera appens paket, så att en Preview kan byggas utan något kommando inskrivet i kontrollpanelen.
-- Blocket `previews` gäller Worker Previews (testkopior av Workern för en gren). En Preview har ingen databas, bucket eller kö och kan inte röra produktionsdata. Den byggs och startar ändå, vilket är vad statuskontrollen "Workers Builds: quill" på en pull request verifierar. Den har egna loggar och spår under fliken Observability.
+- Blocket `previews` gäller Worker Previews (testkopior av Workern för en gren). En Preview har ingen databas, bucket eller kö och kan inte röra produktionsdata. Den byggs och startar ändå, vilket är vad statuskontrollen "Workers Builds: politiker-kontakt" på en pull request verifierar. Den har egna loggar och spår under fliken Observability.
 - På varje gren utom `main` (pull requests) gör skriptet bara en torrkörning: det läser, bygger med `wrangler deploy --dry-run` och skapar, migrerar och driftsätter inget. Bygget misslyckas om torrkörningen misslyckas, så Cloudflare kan vara en obligatorisk statuskontroll.
 - Vid varje bygge gör skriptet att build-kommandot och deploy-kommandot (`node tools/setup.mjs`) är detsamma för produktion och previews, via Builds API (se nedan). Steg 2 och 5 behövs alltså bara första gången; därefter håller skriptet kommandona i linje.
 
