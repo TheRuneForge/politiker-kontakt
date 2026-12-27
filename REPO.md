@@ -95,6 +95,6 @@ Dokumentationsjobbet i CI installerar Node.js 22.22.* och Python 3.14.* från Ub
 
 - release-please (`release-type: simple`, paket `quill`) uppdaterar `version.txt`, manifestet och `CHANGELOG.md`. Redigera inte `CHANGELOG.md` för hand.
 - `feat:` ger minor, `fix:` ger patch och `!` eller en `BREAKING CHANGE:`-fotnot ger major. Andra typer är `docs`, `test`, `refactor`, `ci` och `chore`.
-- Renovate (`.github/renovate.json`) håller GitHub Actions, npm, Docker, Docker Compose och pip uppdaterade. Actions-uppdateringar mergas inte automatiskt, eftersom `actions.lock` måste uppdateras med dem.
+- Renovate (`.github/renovate.json`) håller GitHub Actions, npm, Docker, Docker Compose och pip uppdaterade. Actions-uppdateringar mergas inte automatiskt, eftersom `actions.lock` måste uppdateras med dem. Säkerhetsuppdateringar öppnas av både Renovate och Dependabot security updates.
 - `.github/workflows/fynd-till-issues.yml` skapar och uppdaterar dagligen issues av fynd från code scanning, Dependabot och code quality. Issuen har alla detaljer om fyndet, även kodutdrag och rådata, så att det kan åtgärdas utan behörighet till säkerhetsfliken. Repot är publikt, så issuen är det också.
 - `.github/workflows/actions.lock` skapas av `gh actions-lock` och redigeras inte för hand.
