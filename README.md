@@ -97,7 +97,7 @@ npx wrangler secret put RESEND_API_KEY --name politiker-kontakt
 Lägg sedan in installationskoden som hemlighet och öppna appen. Koden ska vara lång och slumpad (minst 16 tecken); skapa den med `openssl rand -base64 32`:
 
 ```sh
-npx wrangler secret put SETUP_CODE --name quill
+npx wrangler secret put SETUP_CODE --name politiker-kontakt
 ```
 
 Tabellerna skapas och uppdateras av filerna i `infra/migrations` vid varje driftsättning.
