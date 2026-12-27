@@ -1,4 +1,4 @@
-// Wrangler configuration for the quill Worker: production and Worker Previews.
+// Wrangler configuration for the politiker-kontakt Worker: production and Worker Previews.
 //
 // This file is the source of truth. Every production deploy and every Preview applies it and
 // overwrites what was changed by hand in the Cloudflare dashboard. Change a setting here, not there.
@@ -11,7 +11,7 @@
 // Reference for every key: https://developers.cloudflare.com/workers/wrangler/configuration/
 {
   "$schema": "app/node_modules/wrangler/config-schema.json",
-  "name": "quill",
+  "name": "politiker-kontakt",
   "main": "app/src/access-index.ts",
   // The runtime behaviour this code was written against.
   // https://developers.cloudflare.com/workers/configuration/compatibility-dates/
@@ -24,7 +24,7 @@
 
   // The production address on workers.dev stays off. The app is reached on its own domain (the route
   // below), behind the zone rules of that domain.
-  // Result: nothing answers on quill.SUBDOMAIN.workers.dev.
+  // Result: nothing answers on politiker-kontakt.SUBDOMAIN.workers.dev.
   // https://developers.cloudflare.com/workers/configuration/routing/workers-dev/
   "workers_dev": false,
   // Addresses for Worker Previews and uploaded versions on workers.dev stay off, like the production
@@ -44,7 +44,7 @@
   // A Preview does not inherit the production settings, so whatever it needs is repeated here. No
   // database, bucket, queue, key-value namespace or Access variable is listed, so a Preview has no
   // data and cannot touch production. It still builds and starts, which is what the status check
-  // "Workers Builds: quill" on a pull request verifies.
+  // "Workers Builds: politiker-kontakt" on a pull request verifies.
   // https://developers.cloudflare.com/workers/previews/configuration/#what-goes-in-the-previews-block
   "previews": {
     // Same cache setting as production, so a Preview behaves like it.

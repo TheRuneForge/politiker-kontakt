@@ -260,7 +260,7 @@ export async function exportAdminData(
   const date = new Date().toISOString().slice(0, 10);
   if (format === "json")
     return {
-      filename: `quill-${baseName}-${date}.json`,
+      filename: `politiker-kontakt-${baseName}-${date}.json`,
       content: JSON.stringify(data, null, 2),
       contentType: "application/json",
     };
@@ -270,7 +270,7 @@ export async function exportAdminData(
       ? (data as { accounts: Record<string, unknown>[] }).accounts
       : [data as Record<string, unknown>];
   return {
-    filename: `quill-${baseName}-${date}.csv`,
+    filename: `politiker-kontakt-${baseName}-${date}.csv`,
     content: toCsv(rows),
     contentType: "text/csv",
   };
