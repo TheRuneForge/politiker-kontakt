@@ -8,8 +8,7 @@ on:
   merge_group:
     types: [checks_requested]
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   test:
@@ -17,7 +16,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -41,7 +39,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write
     defaults:
       run:
         working-directory: kontakter
@@ -60,18 +57,64 @@ jobs:
           "$RUNNER_TEMP/kontakter-venv/bin/pip" install -r requirements-dev.txt requests pypdf dnspython playwright
       - run: python -m pytest -q --cov --cov-report=xml
 
+  no-suppressions:
+    if: github.event_name == 'merge_group'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Stoppa nya tystningsdirektiv
+        env:
+          BASE: ${{ github.event.merge_group.base_sha }}
+        run: |
+          diff=$(git diff -U0 "$BASE...HEAD" -- . ':!.github/workflows/ci.yml')
+          if grep -Ei '^\+.*(codeql\[|lgtm\[|nosemgrep|noqa|eslint-disable|@ts-ignore|@ts-nocheck|@ts-expect-error|type: *ignore)' <<<"$diff"; then
+            echo "Nya tystningsdirektiv hittades. Åtgärda orsaken."
+            exit 1
+          fi
+
+  zizmor:
+    if: github.event_name == 'merge_group'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Installera Zizmor med hashkontroll
+        run: |
+          python3 -m venv "$RUNNER_TEMP/zizmor-venv"
+          "$RUNNER_TEMP/zizmor-venv/bin/pip" install --disable-pip-version-check --require-hashes --only-binary :all: -r .github/requirements-zizmor.txt
+      - name: Granska workflow-filerna
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: '"$RUNNER_TEMP/zizmor-venv/bin/zizmor" --min-severity=high .github/'
+
+  codeql:
+    if: github.event_name == 'merge_group'
+    permissions:
+      contents: read
+      security-events: write
+    uses: ./.github/workflows/codeql.yml
+
   ci:
     name: CI
-    needs: [test, test-kontakter]
+    needs: [test, test-kontakter, no-suppressions, zizmor, codeql]
     if: ${{ always() && github.event_name == 'merge_group' }}
     runs-on: ubuntu-latest
+    permissions: {}
     steps:
       - name: Kontrollera resultat
         if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
         run: exit 1
 
   back-to-draft:
-    needs: [test, test-kontakter, ci]
+    needs: [test, test-kontakter, no-suppressions, zizmor, codeql, ci]
     if: ${{ always() && github.event_name == 'merge_group' && contains(needs.*.result, 'failure') }}
     runs-on: ubuntu-latest
     permissions:
@@ -80,7 +123,7 @@ jobs:
     steps:
       - name: Gör PR till draft
         env:
-          GH_TOKEN: ${{ secrets.DRAFT_PAT || github.token }}
+          GH_TOKEN: ${{ github.token }}
           HEAD_REF: ${{ github.event.merge_group.head_ref }}
         run: |
           PR=$(echo "$HEAD_REF" | sed -n 's#.*/pr-\([0-9]*\)-.*#\1#p')
