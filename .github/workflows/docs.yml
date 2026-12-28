@@ -1,30 +1,8 @@
 name: Dokumentation
 
 on:
-  pull_request:
-    types: [opened, reopened, synchronize, ready_for_review]
-    branches: [main]
-    paths:
-      - 'README.md'
-      - 'docs/**'
-      - 'docker/README.md'
-      - 'zensical.toml'
-      - 'requirements-docs.txt'
-      - 'tools/docs-site.mjs'
-      - 'overrides/**'
-      - '.github/workflows/docs.yml'
-  push:
-    branches: [main]
-    paths:
-      - 'README.md'
-      - 'docs/**'
-      - 'docker/README.md'
-      - 'zensical.toml'
-      - 'requirements-docs.txt'
-      - 'tools/docs-site.mjs'
-      - 'overrides/**'
-      - '.github/workflows/docs.yml'
-  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
 
 permissions:
   contents: read
@@ -35,7 +13,6 @@ concurrency:
 
 jobs:
   docs-build:
-    if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -63,12 +40,10 @@ jobs:
       - name: Build documentation
         run: .venv-docs/bin/zensical build --clean --strict
       - uses: actions/upload-pages-artifact@v5.0.0
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: site
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: docs-build
     runs-on: ubuntu-latest
     permissions:
