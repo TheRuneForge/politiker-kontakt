@@ -25,7 +25,7 @@ Politiker Kontakt är ett webbverktyg för att skriva och skicka brev från anv�
 | `docs/`, `zensical.toml`, `overrides/` | Dokumentationskällor, konfiguration och temaöverskrivningar. |
 | `site-docs/` | Genereras av `node tools/docs-site.mjs`. Inte incheckad. |
 | `requirements-docs.txt` | Låsta dokumentationsberoenden. |
-| `.github/` | CI, dokumentation, release-please och Actions Lock. |
+| `.github/` | CI, CodeQL, dokumentation, CODEOWNERS och Actions Lock. |
 
 ## Lokala kontroller
 
@@ -61,17 +61,17 @@ python3 -m venv .venv-docs
 
 ### Nya tystningsdirektiv
 
-CI stoppar nya direktiv som tystar skannrar eller lintare i en PR (`.github/workflows/no-suppressions.yml`). Samma kontroll lokalt mot `origin/main` (ingen träff betyder godkänt):
+CI stoppar nya direktiv som tystar skannrar eller lintare i en PR (jobbet `no-suppressions` i `.github/workflows/ci.yml`). Samma kontroll lokalt mot `origin/main` (ingen träff betyder godkänt):
 
 ```sh
-P=$(sed -n "s/.*grep -Ei '\(.*\)' <<<.*/\1/p" .github/workflows/no-suppressions.yml)
+P=$(sed -n "s/.*grep -Ei '\(.*\)' <<<.*/\1/p" .github/workflows/ci.yml)
 git fetch origin
-git diff -U0 origin/main...HEAD -- . ':!.github/workflows/no-suppressions.yml' | grep -Ei "$P" && echo "Fel: nya tystningsdirektiv" || echo "OK"
+git diff -U0 origin/main...HEAD -- . ':!.github/workflows/ci.yml' | grep -Ei "$P" && echo "Fel: nya tystningsdirektiv" || echo "OK"
 ```
 
 ### Skannrar
 
-Repositoryts filer definierar inga säkerhets-, beroende- eller hemlighetsskannrar utöver kontrollerna ovan. Skanning som körs på GitHub är inställningar utanför repositoryt och beskrivs inte här.
+I merge queue kör `.github/workflows/ci.yml` även Zizmor (granskar workflow-filerna, stoppar vid allvarliga fynd) och CodeQL. `.github/workflows/codeql-schedule.yml` kör CodeQL på `main` varje natt. Skanning som körs på GitHub är inställningar utanför repositoryt och beskrivs inte här.
 
 ## Verktygskedja
 
@@ -91,10 +91,8 @@ Dokumentationsjobbet i CI installerar Node.js 22.22.* och Python 3.14.* från Ub
 - Kontaktverktygens Python-beroenden hanteras i `kontakter/requirements-dev.txt`.
 - Cloudflare-resurser och miljöplatshållare dokumenteras i `cloudflare.example.env`; lägg aldrig hemligheter i repositoryt.
 
-## Versioner, releaser och beroenden
+## Versioner och beroenden
 
-- release-please (`release-type: simple`, paket `quill`) uppdaterar `version.txt`, manifestet och `CHANGELOG.md`. Redigera inte `CHANGELOG.md` för hand.
-- `feat:` ger minor, `fix:` ger patch och `!` eller en `BREAKING CHANGE:`-fotnot ger major. Andra typer är `docs`, `test`, `refactor`, `ci` och `chore`.
+- Commit-typer: `feat`, `fix`, `docs`, `test`, `refactor`, `ci` och `chore`. `!` eller en `BREAKING CHANGE:`-fotnot markerar en brytande ändring.
 - Dependabot kontrollerar `github-actions`, `npm`, `docker`, `docker-compose` och `pip`.
-- `.github/workflows/fynd-till-issues.yml` skapar och uppdaterar dagligen issues av fynd från code scanning, Dependabot och code quality. Issuen har alla detaljer om fyndet, även kodutdrag och rådata, så att det kan åtgärdas utan behörighet till säkerhetsfliken. Repot är publikt, så issuen är det också.
 - `.github/workflows/actions.lock` skapas av `gh actions-lock` och redigeras inte för hand.
