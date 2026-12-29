@@ -1,6 +1,6 @@
 # Self-hosted copy: the Worker runs in wrangler's local runtime and keeps its
 # data in /data. No Cloudflare account is needed.
-# The latest Ubuntu LTS by digest; Dependabot moves the digest. Node and npm come from
+# The latest Ubuntu LTS by digest; Renovate moves the digest. Node and npm come from
 # the Ubuntu archive, pinned to major.minor as in the workflows: the patch part and
 # the Ubuntu revision float. A new release with other versions fails the build, making
 # the required pin update explicit.
