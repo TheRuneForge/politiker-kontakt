@@ -7,6 +7,8 @@ name = "javascript"
   [analyzers.meta]
   environment = ["browser", "nodejs"]
   module_system = "es-modules"
+  # Funktioner som webbskripten i app/public delar med varandra.
+  globals = ["$", "api", "button", "closeModal", "esc", "file64", "fmtDate", "jobAction", "notice", "num", "openRate", "renderAuth", "showModal", "state", "statusClass", "statusLabel"]
 
 [[analyzers]]
 name = "python"
