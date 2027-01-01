@@ -51,6 +51,13 @@
         "overrides"
       ],
       "rangeStrategy": "bump"
+    },
+    {
+      "matchPackageNames": [
+        "zensical",
+        "zensical-ui"
+      ],
+      "groupName": "zensical"
     }
   ]
 }
