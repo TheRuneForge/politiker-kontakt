@@ -444,7 +444,10 @@
   // Det gamla mailkontot kan vara borta eller trasigt, så flera konton ger ett val.
   function retryJob(job) {
     const accounts = state.credentials || [];
-    if (accounts.length < 2) return jobAction(job, "retry", accounts[0]?.id);
+    if (accounts.length < 2) {
+      jobAction(job, "retry", accounts[0]?.id);
+      return;
+    }
     const options = accounts
       .map((c) => `<option value="${esc(c.id)}"${c.id === job.mail_credential_id ? " selected" : ""}>${esc(c.from_address)} · ${esc(c.provider)}</option>`)
       .join("");
