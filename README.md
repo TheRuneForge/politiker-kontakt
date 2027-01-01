@@ -242,13 +242,14 @@ python -m pytest -q
 
 | Arbetsflöde | Utlösare | Gör |
 |---|---|---|
-| `ci.yml` | pull requests mot `main` | Kör appens validering och tester, verktygs- och Python-tester samt täckningsrapportering |
-| `docs.yml` | pull requests och `main` när dokumentationen ändras, manuell körning | Bygger dokumentationen med Zensical i en separat Python-miljö och publicerar den på GitHub Pages från `main` |
-| `no-suppressions.yml` | pull requests | Stoppar nya direktiv som tystar skannrar |
-| `release-please.yml` | `main`, manuell körning | Öppnar release-PR och uppdaterar versionsloggen |
-| `dependabot-automerge.yml` | Dependabots pull requests | Godkänner och auto-mergar uppdateringar |
+| `ci.yml` | push till grenar utom `main`, merge-kön | Kör i merge-kön appens validering och tester, verktygs- och Python-tester, stoppar nya direktiv som tystar skannrar och kör Zizmor och CodeQL. Misslyckas kön görs PR:en till draft |
+| `codeql.yml` | anropas av `ci.yml` och `codeql-schedule.yml` | CodeQL-analys som stoppar vid fynd |
+| `codeql-schedule.yml` | dagligen | Kör CodeQL enligt schema |
+| `docs.yml` | dagligen | Bygger dokumentationen med Zensical i en separat Python-miljö och publicerar den på GitHub Pages |
+| `redraft.yml` | ny push till en PR som är redo | Gör PR:en till draft igen. Gäller inte Renovate och Dependabot |
+| `scorecard.yml` | en gång i veckan | OpenSSF Scorecard-analys |
 
-Workflow-actions använder valda release-taggar; upplösta commit-SHA:er dokumenteras i `.github/workflows/actions.lock`. Merge sker med GitHubs squash-auto-merge; ingen merge-kö används.
+Workflow-actions använder valda release-taggar; upplösta commit-SHA:er dokumenteras i `.github/workflows/actions.lock`. Merge sker genom GitHubs merge-kö med squash.
 
 ## Sponsorer och stöd till öppen källkod
 
