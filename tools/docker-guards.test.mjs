@@ -11,3 +11,8 @@ test("the container never serves the Local Explorer", () => {
 test("an unreadable import file stops the import instead of being deleted", () => {
   assert.match(read("docker/import-settings.sh"), /! -r "\$\{file\}"/);
 });
+
+// En osatt variabel får sitt standardvärde bara i skalet och når appen först när den exporteras.
+test("the Turnstile default reaches the app even when the variable is unset", () => {
+  assert.match(read("docker/entrypoint.sh"), /^export .*\bTURNSTILE_SECRET\b/m);
+});
